@@ -1,0 +1,13 @@
+{
+	admin off
+}
+
+:{$PORT:8080} {
+	root * /srv
+	encode gzip zstd
+	try_files {path} {path}.html {path}/index.html
+	file_server
+	header /*.css Cache-Control "public, max-age=3600"
+	header /*.js Cache-Control "public, max-age=3600"
+	header /*.png Cache-Control "public, max-age=86400"
+}
