@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Prectech invite maker</title>
+<meta name="description" content="Type a guest's name and share a personal Vibrant Gujarat 2027 invite from Kapil Shah, Prectech.">
+<meta name="theme-color" content="#021aef">
+<link rel="icon" href="/logo-color.png">
+<link rel="preload" as="image" href="/invite/invite-base.png">
+<style>
+@font-face{font-family:Anek;font-weight:100 800;src:url(/invite/anek-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20A0-20CF}
+@font-face{font-family:Anek;font-weight:100 800;src:url(/invite/anek-latin-ext.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:Anek;font-weight:100 800;src:url(/invite/anek-gujarati.woff2) format("woff2");unicode-range:U+0964-0965,U+0A80-0AFF,U+200C-200D,U+25CC}
+*{box-sizing:border-box}
+body{margin:0;background:#eef1ff;color:#0a0e2a;font:400 18px/1.4 Anek,"Noto Sans Gujarati",system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:24px 20px 40px;display:grid;gap:24px}
+h1{font-size:36px;line-height:1.05;letter-spacing:-.02em;margin:0 0 6px}
+p{margin:0;color:#3a3f5e}
+label{display:block;font-weight:700;margin:22px 0 8px}
+input{width:100%;height:58px;border:2px solid #0a0e2a;border-radius:14px;padding:0 16px;font:600 22px Anek,"Noto Sans Gujarati",system-ui,sans-serif;color:#0a0e2a;background:#fff}
+button{width:100%;min-height:58px;border-radius:14px;border:2px solid #021aef;background:#fff;color:#021aef;font:700 20px Anek,system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px}
+button.go{background:#021aef;color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+textarea{width:100%;height:640px;border:2px solid #c3cbf5;border-radius:14px;padding:14px 16px;font:400 17px/1.45 Anek,"Noto Sans Gujarati",system-ui,sans-serif;color:#0a0e2a;background:#fff;resize:vertical}
+.s{font-size:16px;margin-top:8px}
+:focus-visible{outline:3px solid #f26a1b;outline-offset:2px}
+.b{display:grid;gap:12px;margin-top:16px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#msg{margin-top:14px;min-height:1.4em}
+canvas{display:block;width:100%;height:auto;aspect-ratio:2/3;background:#fff;border-radius:14px;box-shadow:0 20px 50px -24px #0a0e2a80}
+@media(min-width:800px){main{grid-template-columns:1fr 440px;gap:48px;padding-top:56px;align-items:start}h1{font-size:46px}}
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h1>Vibrant Gujarat invite</h1>
+    <p>Type the guest’s name in English or Gujarati, then share.</p>
+    <label for="name">Guest name</label>
+    <input id="name" type="text" maxlength="60" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Rajesh Patel">
+    <div class="b">
+      <button class="go" id="share" disabled><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>Share on WhatsApp</button>
+      <div class="two"><button id="save" disabled>Save image</button><button id="next" disabled>Next guest</button></div>
+    </div>
+    <p id="msg" role="status"></p>
+    <label for="text">WhatsApp message</label>
+    <textarea id="text" maxlength="1500"></textarea>
+    <div class="b two"><button id="copy">Copy message</button><button id="reset">Reset message</button></div>
+    <p class="s">The guest’s name fills in by itself. Your changes stay for the next guest.</p>
+  </section>
+  <canvas id="cv" width="2160" height="3240" role="img" aria-label="Preview of the invite"></canvas>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),cv=$('cv'),c=cv.getContext('2d'),input=$('name'),msg=$('msg');
+const S=2,FF='Anek,"Noto Sans Gujarati",sans-serif',BASE=757*S,LEFT=64*S,MAX=952*S;
+const base=new Image();let file=null,run=0;
+const name=()=>input.value.replace(/\s+/g,' ').trim();
+const buttons=on=>{for(const b of ['share','save','next'])$(b).disabled=!on};
+const START="Dear {name},\n\nYour business runs on documents, conversations, video and data. MangoAI helps you make sense of all of it, and I'd love to show you how at Vibrant Gujarat 2027.\n\n*Meet the MangoAI family*\n\n*Owl* — Understand every document.\n*Lark* — Give your business a voice.\n*Falcon* — See beyond every frame.\n*Weaver* — Connect intelligence across your enterprise.\n\n📍 Global Trade Show, Gandhinagar\n🗓️ 9–13 January 2027\n\nJust reply with a day and time that suits you, and we'll plan around it.\n\nWarm regards,\nKapil Shah\nPrectech";
+const area=$('text');let tpl=START,shown='';
+try{tpl=localStorage.getItem('invite-message-mangoai')||START}catch(e){}
+const words=()=>tpl.split('{name}').join(shown);
+function fill(){shown=name()||'________';area.value=words();}
+area.addEventListener('input',()=>{tpl=area.value.split(shown).join('{name}');try{localStorage.setItem('invite-message-mangoai',tpl)}catch(e){}});
+const copy=()=>navigator.clipboard?.writeText(area.value)??Promise.reject();
+$('copy').addEventListener('click',()=>copy().then(()=>{msg.textContent='Message copied.'},()=>{area.focus();area.select();msg.textContent='Press and hold the message to copy it.'}));
+$('reset').addEventListener('click',()=>{tpl=START;try{localStorage.removeItem('invite-message-mangoai')}catch(e){}fill()});
+async function draw(){
+  const n=name(),id=++run;file=null;buttons(false);
+  // load exactly the letters needed, so Gujarati names never draw in a fallback font
+  await Promise.all([document.fonts.load('500 100px Anek','Dear'),document.fonts.load('700 100px Anek',n||'A')]).catch(()=>{});
+  if(id!==run)return;
+  c.drawImage(base,0,0,cv.width,cv.height);
+  c.textAlign='left';c.textBaseline='alphabetic';
+  let size=50*S;
+  const dear='500 '+50*S+'px '+FF;c.font=dear;c.fillStyle='#3a3f5e';c.fillText('Dear',LEFT,BASE);
+  const x=LEFT+c.measureText('Dear ').width;
+  if(!n){c.save();c.strokeStyle='#0a0e2a';c.lineWidth=3*S;c.lineCap='round';c.setLineDash([2*S,9*S]);c.beginPath();c.moveTo(176*S,772*S);c.lineTo(1016*S,772*S);c.stroke();c.restore();return}
+  const room=LEFT+MAX-x;
+  do{c.font='700 '+size+'px '+FF;if(c.measureText(n+',').width<=room)break;size-=2}while(size>20*S);
+  c.fillStyle='#0a0e2a';c.fillText(n,x,BASE);const w=c.measureText(n).width;
+  c.font='500 '+size+'px '+FF;c.fillStyle='#3a3f5e';c.fillText(',',x+w,BASE);
+  // the picture is made ready now, because phones only allow sharing straight from a tap
+  cv.toBlob(b=>{if(id!==run||!b)return;
+    const safe=n.replace(/[\\/:*?"<>|#%&]+/g,'').replace(/\s+/g,'-');
+    file=new File([b],'Invite-'+safe+'.jpg',{type:'image/jpeg'});buttons(true)},'image/jpeg',.93);
+}
+function save(){const u=URL.createObjectURL(file),a=document.createElement('a');a.href=u;a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}
+let t;input.addEventListener('input',()=>{fill();msg.textContent='';file=null;buttons(false);clearTimeout(t);t=setTimeout(draw,180)});
+input.addEventListener('keydown',e=>{if(e.key==='Enter')input.blur()});
+$('share').addEventListener('click',async()=>{
+  if(!file)return;
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+    const d={files:[file],text:area.value};
+    copy().catch(()=>{}); // some iPhones pass only the picture to WhatsApp, so the words are ready to paste too
+    try{await navigator.share(navigator.canShare(d)?d:{files:[file]});msg.textContent='Shared. If the message did not appear in WhatsApp, paste it: it is already copied.'}
+    catch(e){if(e.name!=='AbortError'){save();msg.textContent='Sharing did not open, so the invite was saved. Attach it in WhatsApp.'}}
+  }else{save();window.open('https://wa.me/?text='+encodeURIComponent(area.value),'_blank','noopener');msg.textContent='WhatsApp opens with your message. The invite picture was saved, so attach it to the chat.'}
+});
+$('save').addEventListener('click',()=>{if(file){save();msg.textContent='Invite saved.'}});
+$('next').addEventListener('click',()=>{input.value='';msg.textContent='';fill();draw();input.focus()});
+fill();
+base.onload=draw;base.onerror=()=>{msg.textContent='The invite design did not load. Check your internet and refresh the page.'};
+base.src='/invite/invite-base.png';
+}
+</script>
+</body>
+</html>
