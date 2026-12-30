@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Prectech invite maker</title>
-<meta name="description" content="Type a guest's name and share a personal Vibrant Gujarat 2027 invite from Kapil Shah, Prectech.">
+<meta name="description" content="Type a guest's name and share a personal Vibrant Gujarat 2027 invite from Prectech.">
 <meta name="theme-color" content="#021aef">
 <link rel="icon" href="/logo-color.png">
-<link rel="preload" as="image" href="/invite/invite-base.png">
+<link rel="preload" as="image" href="/invite/invite-base-2.png">
 <style>
 @font-face{font-family:Anek;font-weight:100 800;src:url(/invite/anek-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20A0-20CF}
 @font-face{font-family:Anek;font-weight:100 800;src:url(/invite/anek-latin-ext.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF}
@@ -23,7 +23,8 @@ input{width:100%;height:58px;border:2px solid #0a0e2a;border-radius:14px;padding
 button{width:100%;min-height:58px;border-radius:14px;border:2px solid #021aef;background:#fff;color:#021aef;font:700 20px Anek,system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px}
 button.go{background:#021aef;color:#fff}
 button:disabled{opacity:.45;cursor:not-allowed}
-textarea{width:100%;height:740px;border:2px solid #c3cbf5;border-radius:14px;padding:14px 16px;font:400 17px/1.45 Anek,"Noto Sans Gujarati",system-ui,sans-serif;color:#0a0e2a;background:#fff;resize:vertical}
+textarea{width:100%;height:770px;border:2px solid #c3cbf5;border-radius:14px;padding:14px 16px;font:400 17px/1.45 Anek,"Noto Sans Gujarati",system-ui,sans-serif;color:#0a0e2a;background:#fff;resize:vertical}
+.by{margin-top:10px;color:#0a0e2a}
 .s{font-size:16px;margin-top:8px}
 :focus-visible{outline:3px solid #f26a1b;outline-offset:2px}
 .b{display:grid;gap:12px;margin-top:16px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -37,6 +38,7 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:2/3;background:#fff;bor
   <section>
     <h1>Vibrant Gujarat invite</h1>
     <p>Type the guest’s name in English or Gujarati, then share.</p>
+    <p class="by">Signed by <b id="by">Kapil Shah</b></p>
     <label for="name">Guest name</label>
     <input id="name" type="text" maxlength="60" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Rajesh Patel">
     <div class="b">
@@ -54,26 +56,33 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:2/3;background:#fff;bor
 <script>
 {
 const $=i=>document.getElementById(i),cv=$('cv'),c=cv.getContext('2d'),input=$('name'),msg=$('msg');
-const S=2,FF='Anek,"Noto Sans Gujarati",sans-serif',BASE=757*S,LEFT=64*S,MAX=952*S;
+const S=2,FF='Anek,"Noto Sans Gujarati",sans-serif',BASE=757*S,SIGN=1259*S,LEFT=64*S,MAX=952*S;
 const base=new Image();let file=null,run=0;
 const name=()=>input.value.replace(/\s+/g,' ').trim();
 const buttons=on=>{for(const b of ['share','save','next'])$(b).disabled=!on};
-const START="Dear {name},\n\nI'd love for you to join us at Vibrant Gujarat 2027! Come and explore MangoAI, our family of AI products, and see what it could do for your business.\n\n*Come and discover*\n\n🔹 *Owl* — Understand every document.\n🔹 *Lark* — Give your business a voice.\n🔹 *Falcon* — See beyond every frame.\n🔹 *Weaver* — Connect intelligence across your enterprise.\n\n📍 Global Trade Show, Gandhinagar\n🗓️ 9–13 January 2027\n\nDrop by, look around and ask us anything. Tell me which day suits you, and I'll be happy to show you around.\n\nLooking forward to welcoming you!\n\nWarm regards,\nKapil Shah\nPrectech";
+// each person's link: /invite?name=Fenil%20Rathod. Only these four can sign; anything else falls back to Kapil.
+const TEAM=['Kapil Shah','Fenil Rathod','Arjav Patel','Rohit Soni'];
+const asked=(new URLSearchParams(location.search).get('name')||'').replace(/\s+/g,' ').trim().toLowerCase();
+const SENDER=TEAM.find(n=>n.toLowerCase()===asked||n.split(' ')[0].toLowerCase()===asked)||TEAM[0];
+const KEY='invite-message-mango-'+SENDER.split(' ')[0].toLowerCase();
+$('by').textContent=SENDER;document.title='Invite from '+SENDER+' | Prectech';
+const START="Dear {name},\n\nI'd love for you to join us at Vibrant Gujarat 2027! Come and explore MangoAI, our family of AI products, and see what it could do for your business.\n\n*Come and discover*\n\n🔹 *Mango Owl* — Understand every document.\n🔹 *Mango Lark* — Give your business a voice.\n🔹 *Mango Falcon* — See beyond every frame.\n🔹 *Mango Weaver* — Connect intelligence across your enterprise.\n\n📍 Global Trade Show, Gandhinagar\n🗓️ 9–13 January 2027\n\nDrop by, look around and ask us anything. Tell me which day suits you, and I'll be happy to show you around.\n\nLooking forward to welcoming you!\n\nWarm regards,\n"+SENDER+"\nPrectech";
 const area=$('text');let tpl=START,shown='';
-try{tpl=localStorage.getItem('invite-message-explore')||START}catch(e){}
+try{tpl=localStorage.getItem(KEY)||START}catch(e){}
 const words=()=>tpl.split('{name}').join(shown);
 function fill(){shown=name()||'________';area.value=words();}
-area.addEventListener('input',()=>{tpl=area.value.split(shown).join('{name}');try{localStorage.setItem('invite-message-explore',tpl)}catch(e){}});
+area.addEventListener('input',()=>{tpl=area.value.split(shown).join('{name}');try{localStorage.setItem(KEY,tpl)}catch(e){}});
 const copy=()=>navigator.clipboard?.writeText(area.value)??Promise.reject();
 $('copy').addEventListener('click',()=>copy().then(()=>{msg.textContent='Message copied.'},()=>{area.focus();area.select();msg.textContent='Press and hold the message to copy it.'}));
-$('reset').addEventListener('click',()=>{tpl=START;try{localStorage.removeItem('invite-message-explore')}catch(e){}fill()});
+$('reset').addEventListener('click',()=>{tpl=START;try{localStorage.removeItem(KEY)}catch(e){}fill()});
 async function draw(){
   const n=name(),id=++run;file=null;buttons(false);
   // load exactly the letters needed, so Gujarati names never draw in a fallback font
-  await Promise.all([document.fonts.load('500 100px Anek','Dear'),document.fonts.load('700 100px Anek',n||'A')]).catch(()=>{});
+  await Promise.all([document.fonts.load('500 100px Anek','Dear'),document.fonts.load('700 100px Anek',(n||'A')+SENDER)]).catch(()=>{});
   if(id!==run)return;
   c.drawImage(base,0,0,cv.width,cv.height);
   c.textAlign='left';c.textBaseline='alphabetic';
+  c.font='700 '+44*S+'px '+FF;c.fillStyle='#0a0e2a';c.fillText(SENDER,LEFT,SIGN);
   let size=50*S;
   const dear='500 '+50*S+'px '+FF;c.font=dear;c.fillStyle='#3a3f5e';c.fillText('Dear',LEFT,BASE);
   const x=LEFT+c.measureText('Dear ').width;
@@ -103,7 +112,7 @@ $('save').addEventListener('click',()=>{if(file){save();msg.textContent='Invite 
 $('next').addEventListener('click',()=>{input.value='';msg.textContent='';fill();draw();input.focus()});
 fill();
 base.onload=draw;base.onerror=()=>{msg.textContent='The invite design did not load. Check your internet and refresh the page.'};
-base.src='/invite/invite-base.png';
+base.src='/invite/invite-base-2.png';
 }
 </script>
 </body>
