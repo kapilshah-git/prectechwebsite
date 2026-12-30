@@ -23,7 +23,7 @@ input{width:100%;height:58px;border:2px solid #0a0e2a;border-radius:14px;padding
 button{width:100%;min-height:58px;border-radius:14px;border:2px solid #021aef;background:#fff;color:#021aef;font:700 20px Anek,system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px}
 button.go{background:#021aef;color:#fff}
 button:disabled{opacity:.45;cursor:not-allowed}
-textarea{width:100%;height:640px;border:2px solid #c3cbf5;border-radius:14px;padding:14px 16px;font:400 17px/1.45 Anek,"Noto Sans Gujarati",system-ui,sans-serif;color:#0a0e2a;background:#fff;resize:vertical}
+textarea{width:100%;height:740px;border:2px solid #c3cbf5;border-radius:14px;padding:14px 16px;font:400 17px/1.45 Anek,"Noto Sans Gujarati",system-ui,sans-serif;color:#0a0e2a;background:#fff;resize:vertical}
 .s{font-size:16px;margin-top:8px}
 :focus-visible{outline:3px solid #f26a1b;outline-offset:2px}
 .b{display:grid;gap:12px;margin-top:16px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -58,15 +58,15 @@ const S=2,FF='Anek,"Noto Sans Gujarati",sans-serif',BASE=757*S,LEFT=64*S,MAX=952
 const base=new Image();let file=null,run=0;
 const name=()=>input.value.replace(/\s+/g,' ').trim();
 const buttons=on=>{for(const b of ['share','save','next'])$(b).disabled=!on};
-const START="Dear {name},\n\nYour business runs on documents, conversations, video and data. MangoAI helps you make sense of all of it, and I'd love to show you how at Vibrant Gujarat 2027.\n\n*Meet the MangoAI family*\n\n*Owl* — Understand every document.\n*Lark* — Give your business a voice.\n*Falcon* — See beyond every frame.\n*Weaver* — Connect intelligence across your enterprise.\n\n📍 Global Trade Show, Gandhinagar\n🗓️ 9–13 January 2027\n\nJust reply with a day and time that suits you, and we'll plan around it.\n\nWarm regards,\nKapil Shah\nPrectech";
+const START="Dear {name},\n\nI'd love for you to join us at Vibrant Gujarat 2027! Come and explore MangoAI, our family of AI products, and see what it could do for your business.\n\n*Come and discover*\n\n🔹 *Owl* — Understand every document.\n🔹 *Lark* — Give your business a voice.\n🔹 *Falcon* — See beyond every frame.\n🔹 *Weaver* — Connect intelligence across your enterprise.\n\n📍 Global Trade Show, Gandhinagar\n🗓️ 9–13 January 2027\n\nDrop by, look around and ask us anything. Tell me which day suits you, and I'll be happy to show you around.\n\nLooking forward to welcoming you!\n\nWarm regards,\nKapil Shah\nPrectech";
 const area=$('text');let tpl=START,shown='';
-try{tpl=localStorage.getItem('invite-message-mangoai')||START}catch(e){}
+try{tpl=localStorage.getItem('invite-message-explore')||START}catch(e){}
 const words=()=>tpl.split('{name}').join(shown);
 function fill(){shown=name()||'________';area.value=words();}
-area.addEventListener('input',()=>{tpl=area.value.split(shown).join('{name}');try{localStorage.setItem('invite-message-mangoai',tpl)}catch(e){}});
+area.addEventListener('input',()=>{tpl=area.value.split(shown).join('{name}');try{localStorage.setItem('invite-message-explore',tpl)}catch(e){}});
 const copy=()=>navigator.clipboard?.writeText(area.value)??Promise.reject();
 $('copy').addEventListener('click',()=>copy().then(()=>{msg.textContent='Message copied.'},()=>{area.focus();area.select();msg.textContent='Press and hold the message to copy it.'}));
-$('reset').addEventListener('click',()=>{tpl=START;try{localStorage.removeItem('invite-message-mangoai')}catch(e){}fill()});
+$('reset').addEventListener('click',()=>{tpl=START;try{localStorage.removeItem('invite-message-explore')}catch(e){}fill()});
 async function draw(){
   const n=name(),id=++run;file=null;buttons(false);
   // load exactly the letters needed, so Gujarati names never draw in a fallback font
